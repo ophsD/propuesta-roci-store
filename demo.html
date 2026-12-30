@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f4faff">
+<title>Roci Store · Demo de catálogo</title>
+<style>
+:root{color-scheme:light;--cream:#f8f3eb;--paper:#fffcf6;--ink:#2c211d;--muted:#68564d;--accent:#803d30;--green:#214c3a;--line:#e7dbce}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.page{width:min(1120px,calc(100% - 64px));margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:77px;gap:12px}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:36px;height:36px;display:grid;place-content:center;border:1px solid #b68b75;border-radius:50%;color:var(--accent);font:italic 23px Georgia,serif}
+.wordmark{font:22px Georgia,serif;letter-spacing:.16em;white-space:nowrap}
+.contact{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:.82rem;font-weight:700;color:var(--green)}
+.contact svg{width:17px;height:17px;flex:none}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:400px;background:#ebded0;border-radius:22px;overflow:hidden}
+.hero-copy{align-self:center;padding:45px clamp(28px,6vw,84px)}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;margin:0;line-height:1.04}
+h1{font-size:clamp(3rem,6.5vw,6.1rem);letter-spacing:-.07em}
+.hero p{color:var(--muted);margin:19px 0 25px;max-width:24ch}
+.primary{display:inline-flex;align-items:center;gap:13px;background:var(--accent);color:white;border-radius:30px;padding:11px 18px;font-size:.87rem;font-weight:650}
+.hero-img{display:block;width:100%;height:100%;min-height:0;object-fit:cover}
+.catalog{padding:46px 0 55px}
+.catalog-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:21px}
+h2{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.05em}
+.filters{display:flex;gap:7px;flex-wrap:wrap}
+.filter{background:transparent;color:var(--muted);border:1px solid #d8c9bb;border-radius:30px;padding:7px 13px;font-size:.8rem;font-weight:600}
+.filter[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.product{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.product img{display:block;width:100%;aspect-ratio:1.17;object-fit:cover}
+.details{padding:13px 16px 15px}
+.kind{color:var(--muted);font-size:.72rem;margin:0 0 6px}
+h3{font-size:clamp(1.12rem,2.4vw,1.65rem)}
+.price{font-weight:700;margin:6px 0 11px}
+.buy{min-height:40px;display:flex;padding:7px 8px;border:1px solid #cbd8cd;background:#eff3eb;border-radius:10px;text-align:center}
+.buy:hover{background:#e2eddf}
+footer{border-top:1px solid var(--line);padding:16px 0 24px;color:var(--muted);font-size:.78rem}
+@media(max-width:680px){
+  .page{width:calc(100% - 30px)}
+  .top{min-height:63px}
+  .wordmark{font-size:17px;letter-spacing:.10em}
+  .mark{width:30px;height:30px;font-size:19px}
+  .hero{grid-template-columns:1fr 42%;min-height:225px;border-radius:15px}
+  .hero-copy{padding:23px 11px 23px 16px}
+  h1{font-size:clamp(2.1rem,8.4vw,3.75rem)}
+  .hero p{font-size:.82rem;margin:12px 0 16px}
+  .primary{gap:6px;padding:9px 12px;font-size:.76rem}
+  .catalog{padding:25px 0 35px}
+  .catalog-head{display:grid;gap:11px;margin-bottom:13px}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .product{border-radius:12px}
+  .details{padding:9px 9px 10px}
+  .price{font-size:.88rem}
+  .buy{font-size:.72rem;gap:4px}
+  .buy svg{width:14px;height:14px}
+}
+
+:root{--cream:#fdf6f9;--paper:#fffdfd;--ink:#3d2236;--muted:#79546a;--accent:#98265c;--line:#ebd8e3}
+.top{min-height:76px}
+.brand-icon{width:45px;height:45px;border-radius:50%;display:block}
+.wordmark{font:700 .9rem/1 system-ui,sans-serif;letter-spacing:.22em}
+.hero{background:#f9e5ef;min-height:350px}
+.hero-copy{padding-left:clamp(25px,6vw,75px)}
+h1{font-size:clamp(3rem,6vw,5.8rem)}
+.hero-art{display:grid;place-items:center;background:radial-gradient(ellipse at 38% 31%,#ffe9f5,#f9c9e1 78%);padding:20px}
+.hero-img{width:min(280px,95%);height:auto;border-radius:50%;box-shadow:0 14px 32px #8c285d24}
+.product img{aspect-ratio:4/4.2;object-fit:contain;background:#f7ebf2}
+.product{display:flex;flex-direction:column}
+.details{display:flex;flex-direction:column;flex:1}
+.kind{margin-bottom:7px}
+.price{margin-top:8px}
+.option{font-size:.76rem;color:var(--muted);margin-bottom:9px}
+.option select{display:block;width:100%;min-height:35px;border:1px solid #dec5d4;border-radius:7px;background:white;color:var(--ink);padding:4px;font:inherit}
+.option select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.buy{margin-top:auto}
+footer{display:flex;gap:7px 20px;justify-content:space-between;flex-wrap:wrap}
+footer a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:680px){
+  .top{min-height:63px}
+  .brand-icon{width:36px;height:36px}
+  .hero{min-height:222px;grid-template-columns:55% 45%}
+  .hero-copy{padding:22px 6px 22px 16px}
+  .hero-art{padding:9px}
+  h1{font-size:clamp(1.85rem,8.3vw,3.75rem)}
+  .kind{font-size:.66rem}
+  .buy{min-height:44px}
+}
+.hero {
+  min-height: 430px;
+}
+.hero-photo {
+  position: relative;
+  display: block;
+  padding: 0;
+  min-height: 100%;
+  overflow: hidden;
+  background: #f2c2ae;
+}
+.hero-photo .hero-img {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  border-radius: 0;
+  box-shadow: none;
+}
+.product img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+@media (max-width: 680px) {
+  .hero { min-height: 222px }
+  .hero-photo {
+    display: grid;
+    place-items: center;
+    padding: 0 6px;
+    background: linear-gradient(160deg,#f8d5c4,#edb4a0);
+  }
+  .hero-photo .hero-img {
+    position: relative;
+    aspect-ratio: 1;
+    min-height: 0;
+    height: auto;
+    border-radius: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  .hero-copy > * { animation: havi-enter .65s both cubic-bezier(.2,.7,.2,1) }
+  .hero-copy p { animation-delay: .1s }
+  .hero-copy .primary { animation-delay: .19s }
+  .hero-photo .hero-img { animation: havi-photo 2s both cubic-bezier(.2,.7,.2,1) }
+  .product { animation: havi-enter .48s both cubic-bezier(.2,.7,.2,1) }
+  .product:nth-child(2) { animation-delay: .08s }
+  .product:nth-child(3) { animation-delay: .16s }
+  .filter,.primary,.buy { transition: background-color .2s, color .2s, border-color .2s, transform .2s }
+  .primary:active,.buy:active { transform: scale(.97) }
+  @media (hover: hover) and (pointer: fine) {
+    .primary:hover,.buy:hover { transform: translateY(-2px) }
+  }
+}
+@keyframes havi-enter {
+  from { opacity: 0; transform: translateY(15px) }
+  to { opacity: 1; transform: translateY(0) }
+}
+@keyframes havi-photo {
+  from { transform: scale(1.12); opacity: .45 }
+  to { transform: scale(1); opacity: 1 }
+}
+
+.top-actions,.cart-control,.cart-toggle,.cart-footer {
+  display:flex;align-items:center;gap:10px
+}
+.cart-toggle,.add-order,.checkout {
+  min-height:42px;border:0;border-radius:10px;background:var(--accent);
+  color:white;font-weight:700;cursor:pointer
+}
+.cart-toggle {padding:7px 12px;font-size:.83rem}
+.cart-count {display:inline-grid;place-items:center;min-width:21px;height:21px;padding:0 4px;border-radius:20px;background:#fff;color:var(--accent);font-size:.73rem}
+.add-order {width:100%;margin-top:auto;padding:8px;font-size:.82rem}
+.cart-toggle:hover,.add-order:hover,.checkout:hover {background:#7c1c4a}
+.product-photo {position:relative;margin:0;background:#f9e4ee;overflow:hidden;text-align:center;color:#551335}
+.product-photo::after,.hero-picture::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,#fff4efc9,transparent 16%,transparent 78%,#fff4efe9)
+}
+.photo-brand,.photo-label {
+  position:absolute;z-index:1;left:4%;right:4%;display:block;
+  font-weight:800;font-size:var(--photo-type,.85rem);line-height:1.15;
+  text-shadow:0 1px 5px #fff9f4,0 0 2px #fff9f4
+}
+.photo-brand {top:3%;text-transform:uppercase;letter-spacing:.17em}
+.photo-label {bottom:3%}
+.photo-label small {display:block;margin-top:.23em;color:#66173f;font-weight:750;font-size:.78em}
+.photo-frame {overflow:hidden}
+.hero-picture {position:absolute;inset:0;overflow:hidden;color:#551335}
+.hero-photo-brand,.hero-photo-credit {
+  position:absolute;z-index:1;left:50%;transform:translateX(-50%);
+  text-align:center;font-size:.8rem;font-weight:800;white-space:nowrap;
+  text-shadow:0 1px 5px #fff9f4,0 0 2px #fff9f4
+}
+.hero-photo-brand {top:3%;letter-spacing:.12em;text-transform:uppercase}
+.hero-photo-credit {bottom:3%}
+.hero-photo-credit small {display:block;font-weight:750}
+.product-photo img {width:100%;height:auto;display:block;aspect-ratio:1;object-fit:cover}
+.order-form {display:flex;flex:1;flex-direction:column}
+.option select {min-height:42px}
+.cart {
+  width:min(450px,100%);max-width:100%;max-height:100dvh;
+  height:100dvh;margin:0 0 0 auto;padding:0;
+  background:var(--paper);color:var(--ink);border:0;
+  box-shadow:-15px 0 50px #40233840
+}
+.cart::backdrop {background:#30102672}
+body:has(.cart[open]) {overflow:hidden}
+.cart-inner {display:flex;flex-direction:column;min-height:100%;padding:20px}
+.cart-head {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cart-head h2 {font-size:2.1rem}
+.cart-close,.cart-control button {
+  min-width:40px;min-height:40px;border:1px solid var(--line);
+  border-radius:9px;background:var(--cream);color:var(--ink)
+}
+.cart-close {font-size:1.55rem}
+.cart-items {padding:0;list-style:none;margin:12px 0 20px}
+.cart-item {border-bottom:1px solid var(--line);padding:13px 0}
+.cart-item h3 {font:700 .98rem/1.3 system-ui,sans-serif}
+.cart-item p {margin:4px 0 8px;font-size:.86rem;color:var(--muted)}
+.cart-control button:disabled {opacity:.5;cursor:default}
+.cart-control .remove {margin-left:auto;padding:0 8px;border-color:transparent;background:transparent;text-decoration:underline;font-size:.83rem}
+.cart-footer {flex-direction:column;align-items:stretch;padding-top:8px}
+.cart-total {display:flex;justify-content:space-between;gap:10px;font-weight:750}
+.cart-total p,.cart-note {margin:0}
+.delivery-fields {
+  min-width:0;margin:5px 0 3px;padding:0;border:0
+}
+.delivery-fields legend {padding:0;margin-bottom:8px;font-weight:750}
+.delivery-fields label {display:block;margin-bottom:9px;font-size:.82rem;font-weight:650}
+.delivery-fields small {font-size:inherit;font-weight:400;color:var(--muted)}
+.delivery-fields input,.delivery-fields select,.delivery-fields textarea {
+  display:block;width:100%;margin-top:4px;min-height:42px;padding:7px 9px;
+  border:1px solid #dec5d4;border-radius:8px;background:white;color:var(--ink);
+  font:16px/1.3 system-ui,sans-serif
+}
+.delivery-fields textarea {resize:vertical}
+.delivery-fields :is(input,select,textarea):focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.cart-note,.cart-empty {color:var(--muted);font-size:.87rem}
+.checkout {display:flex;justify-content:center;align-items:center;gap:8px;padding:9px;text-align:center;background:#214c3a}
+.checkout:hover {background:#163c2b}
+.checkout svg {width:20px;height:20px}
+.cart [hidden] {display:none}
+.visually-hidden {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:680px) {
+  .top-actions .contact {font-size:.73rem;gap:3px}
+  .cart-toggle {min-height:40px;padding:6px 7px;gap:4px;font-size:.73rem}
+  .product-photo {--photo-type:.67rem}
+  .add-order {min-height:44px}
+  .hero-picture {position:relative;inset:auto;width:100%;aspect-ratio:1;border-radius:10px}
+  .hero-photo-brand,.hero-photo-credit {font-size:.62rem}
+}
+@media (max-width:385px) {
+  .top-actions .contact {display:none}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
+  .photo-frame img {transition:transform .36s cubic-bezier(.2,.65,.25,1)}
+  .product:hover .photo-frame img {transform:scale(1.12)}
+}
+
+
+:root{--cream:#f4faff;--ink:#183448;--muted:#426177;--accent:#176389;--line:#e2f2fc;--paper:#fffdfd}
+.brand-icon,.cart-count{color:var(--accent)}
+.brand-icon{display:grid;place-items:center;background:#e2f2fc;font:700 1.1rem Georgia,serif}
+.wordmark{letter-spacing:.15em}
+.hero,.product-photo{background:#e2f2fc}
+.hero-photo{background:#bce3f8}
+.photo-brand,.photo-label,.photo-label small,.hero-picture{color:#183448}
+.hero-photo-brand,.hero-photo-credit,.photo-brand,.photo-label{text-shadow:0 1px 4px #fff,0 0 2px #fff}
+.cart-toggle:hover,.add-order:hover{background:#183448}
+.catalog-intro{margin:0 0 14px;color:var(--muted);font-size:.82rem}
+.hero h1{font-size:clamp(2.7rem,5.6vw,5.2rem)}
+.proposal-link{font-weight:650;color:var(--accent)}
+@media(max-width:680px){
+  .hero h1{font-size:clamp(1.66rem,7.7vw,3.3rem)}
+  .wordmark{font-size:.77rem;letter-spacing:.08em}
+  .brand{gap:6px}
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">RS</span><span class="wordmark">ROCI STORE</span></div>
+    <div class="top-actions">
+      <a class="contact" id="contact" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <button class="cart-toggle" id="cart-toggle" type="button" aria-haspopup="dialog">Carrito <span class="cart-count" id="cart-count">0</span></button>
+    </div>
+  </header>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">Belleza y hogar<br>en un solo lugar</h1>
+      <p>Caracas · Delivery, envíos y tienda física</p>
+      <a class="primary" href="#catalogo">Ver catálogo</a>
+    </div>
+    <div class="hero-art hero-photo"><div class="hero-picture">
+      <span class="hero-photo-brand">Roci Store</span>
+      <img class="hero-img" src="images/roci-plancha.webp" alt="Plancha para el cabello">
+      <span class="hero-photo-credit">Plancha para el cabello<small>TikTok · @roci_store</small></span>
+    </div></div>
+  </section>
+  <section class="catalog" id="catalogo" aria-labelledby="catalog-title">
+    <div class="catalog-head"><h2 id="catalog-title">Catálogo</h2>
+    <div class="filters" role="group" aria-label="Categorías"><button class="filter" data-filter="Todas" aria-pressed="true">Todo</button><button class="filter" data-filter="Cabello" aria-pressed="false">Cabello</button><button class="filter" data-filter="Belleza" aria-pressed="false">Belleza</button><button class="filter" data-filter="Hogar" aria-pressed="false">Hogar</button></div></div>
+    <p class="catalog-intro">Demo · Imágenes generadas y precios de muestra. Confirma modelos, precios y disponibilidad con la tienda.</p>
+    <div class="products" id="products"></div>
+  </section>
+  <footer>
+    <a href="https://www.tiktok.com/@roci_store" target="_blank" rel="noopener noreferrer">@roci_store</a>
+    <a class="proposal-link" href="./">Ver propuesta de OPHS Studio</a>
+  </footer>
+</main>
+<p class="visually-hidden" id="order-status" role="status"></p>
+<dialog class="cart" id="cart" aria-labelledby="cart-title">
+  <div class="cart-inner">
+    <div class="cart-head">
+      <h2 id="cart-title">Tu pedido</h2>
+      <button class="cart-close" id="cart-close" type="button" aria-label="Cerrar carrito" autofocus>×</button>
+    </div>
+    <p class="cart-empty" id="cart-empty">Tu carrito está vacío.</p>
+    <ul class="cart-items" id="cart-items" aria-label="Productos de tu pedido"></ul>
+    <form class="cart-footer" id="cart-footer" method="get" target="_blank" rel="noopener noreferrer" hidden>
+      <div class="cart-total"><p>Total estimado</p><output id="cart-total">$0</output></div>
+      <fieldset class="delivery-fields">
+        <legend>Datos del pedido</legend>
+        <label>Nombre y apellido
+          <input id="customer-name" autocomplete="name" maxlength="80" required>
+        </label>
+        <label>Modalidad de entrega
+          <select id="delivery-method" required>
+            <option value="">Selecciona una opción</option>
+            <option value="shipping">Envío</option><option value="delivery">Delivery</option>
+            <option value="pickup">Retiro</option>
+          </select>
+        </label>
+        <div class="delivery-group" id="shipping-fields" hidden>
+          <label>Zona de envío
+            <input id="shipping-zone" placeholder="Estado, ciudad y sector" maxlength="100" disabled>
+          </label>
+          <label>Dirección o referencia <small>(opcional)</small>
+            <input id="shipping-address" autocomplete="street-address" maxlength="160" disabled>
+          </label>
+        </div>
+        <label id="pickup-field" hidden>Punto de retiro
+          <select id="pickup-location" disabled>
+            <option value="">Selecciona un punto</option>
+            <option>Tienda física · Caracas</option>
+          </select>
+        </label>
+        <label>Indicaciones adicionales <small>(opcional)</small>
+          <textarea id="order-notes" rows="2" maxlength="200"></textarea>
+        </label>
+      </fieldset>
+      <input type="hidden" name="text" id="order-message">
+      <p class="cart-note">Roci Store confirma disponibilidad, entrega y costo de envío por WhatsApp.</p>
+      <button class="checkout" id="checkout" type="submit">Enviar pedido por WhatsApp</button>
+    </form>
+  </div>
+</dialog>
+<template id="cart-item-template">
+  <li class="cart-item">
+    <h3></h3><p></p>
+    <div class="cart-control">
+      <button type="button" data-action="minus">−</button>
+      <output aria-label="Cantidad"></output>
+      <button type="button" data-action="plus">+</button>
+      <button class="remove" type="button" data-action="remove">Eliminar</button>
+    </div>
+  </li>
+</template>
+<template id="product-template">
+  <article class="product">
+    <figure class="product-photo">
+      <span class="photo-brand">Roci Store</span>
+      <div class="photo-frame"><img alt=""></div>
+      <figcaption class="photo-label"><span></span><small>TikTok · @roci_store</small></figcaption>
+    </figure>
+    <div class="details">
+      <p class="kind"></p><h3></h3><p class="price"></p>
+      <form class="order-form">
+        <label class="option" hidden>Variante<select></select></label>
+        <button class="add-order" type="submit">Agregar al carrito</button>
+      </form>
+    </div>
+  </article>
+</template>
+<template id="chat-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L4 20l1-3.8A8.5 8.5 0 1 1 20.5 11.6Z"/><path d="M9.1 8.1c-.5.4-.7 1-.4 1.7.8 1.8 2.1 3.1 3.9 3.8.6.2 1.2 0 1.6-.5"/></svg></template>
+
+<script>
+const business = {"name": "Roci Store", "whatsapp": "584124246743", "storageKey": "propuesta-roci-store-cart-v1", "variantPrompt": "Selecciona variante"};
+const products = [{"id": "roci-plancha", "name": "Plancha para el cabello", "category": "Cabello", "detail": "Modelo ilustrativo con placas cerámicas", "price": 24, "image": "images/roci-plancha.webp"}, {"id": "roci-rizos", "name": "Combo para rizos", "category": "Belleza", "detail": "Crema, gel y cepillo definidor", "price": 11, "image": "images/roci-rizos.webp"}, {"id": "roci-carrito", "name": "Carrito organizador", "category": "Hogar", "detail": "Tres niveles · Modelo ilustrativo", "price": 21, "image": "images/roci-carrito.webp"}];
+const contact = document.querySelector('#contact');
+const productGrid = document.querySelector('#products');
+const productTemplate = document.querySelector('#product-template');
+const filters = document.querySelectorAll('[data-filter]');
+const cart = document.querySelector('#cart');
+const cartToggle = document.querySelector('#cart-toggle');
+const cartCount = document.querySelector('#cart-count');
+const cartItems = document.querySelector('#cart-items');
+const cartEmpty = document.querySelector('#cart-empty');
+const orderForm = document.querySelector('#cart-footer');
+const totalOutput = document.querySelector('#cart-total');
+const checkout = document.querySelector('#checkout');
+const customerName = document.querySelector('#customer-name');
+const deliveryMethod = document.querySelector('#delivery-method');
+const shippingFields = document.querySelector('#shipping-fields');
+const shippingZone = document.querySelector('#shipping-zone');
+const shippingAddress = document.querySelector('#shipping-address');
+const pickupField = document.querySelector('#pickup-field');
+const pickupLocation = document.querySelector('#pickup-location');
+const orderNotes = document.querySelector('#order-notes');
+const orderMessage = document.querySelector('#order-message');
+const status = document.querySelector('#order-status');
+const productsById = new Map(products.map(product => [product.id, product]));
+const storageKey = business.storageKey;
+const maxQuantity = 99;
+let order = readOrder();
+
+function validLine(product, line) {
+  return Boolean(product && (product.options ? product.options.includes(line) : line === ''));
+}
+
+function readOrder() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    if (!Array.isArray(saved)) return [];
+    return saved.filter(item => item && validLine(productsById.get(item.id), item.line) &&
+      Number.isInteger(item.quantity) && item.quantity > 0 && item.quantity <= maxQuantity);
+  } catch {
+    return [];
+  }
+}
+
+function saveOrder(message, focusKey) {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(order));
+  } catch {
+    // The cart still works for this visit if storage is unavailable.
+  }
+  renderCart(focusKey);
+  status.textContent = message;
+}
+
+function setWhatsApp(link, message) {
+  link.href = 'https://wa.me/' + business.whatsapp + '?text=' + encodeURIComponent(message);
+  if (!link.querySelector('svg')) link.prepend(document.querySelector('#chat-icon').content.cloneNode(true));
+}
+
+function renderProducts(category) {
+  const cards = products.filter(product => category === 'Todas' || product.category === category).map(product => {
+    const card = productTemplate.content.cloneNode(true);
+    const image = card.querySelector('img');
+    const form = card.querySelector('form');
+    const select = form.querySelector('select');
+    const action = form.querySelector('button');
+    image.src = product.image;
+    image.alt = product.name;
+    card.querySelector('.photo-label span').textContent = product.name;
+    card.querySelector('.kind').textContent = product.detail;
+    card.querySelector('h3').textContent = product.name;
+    card.querySelector('.price').textContent = '$' + product.price;
+    action.setAttribute('aria-label', 'Agregar ' + product.name + ' al carrito');
+    if (product.options) {
+      form.querySelector('.option').hidden = false;
+      select.required = true;
+      select.add(new Option(business.variantPrompt, ''));
+      for (const option of product.options) select.add(new Option(option));
+    }
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const line = select.value;
+      if (!validLine(product, line)) return;
+      const item = order.find(entry => entry.id === product.id && entry.line === line);
+      if (item?.quantity === maxQuantity) {
+        status.textContent = 'Esta variante ya tiene el máximo de 99 unidades.';
+        return;
+      }
+      if (item) item.quantity += 1;
+      else order.push({id: product.id, line, quantity: 1});
+      saveOrder(product.name + ' agregado al carrito.');
+      if (!cart.open) cart.showModal();
+    });
+    return card;
+  });
+  productGrid.replaceChildren(...cards);
+}
+
+function renderCart(focusKey) {
+  const quantity = order.reduce((sum, item) => sum + item.quantity, 0);
+  const total = order.reduce((sum, item) => sum + item.quantity * productsById.get(item.id).price, 0);
+  cartCount.textContent = quantity;
+  cartToggle.setAttribute('aria-label', 'Carrito, ' + quantity + (quantity === 1 ? ' producto' : ' productos'));
+  cartEmpty.hidden = quantity > 0;
+  orderForm.hidden = quantity === 0;
+  checkout.disabled = quantity === 0;
+  totalOutput.textContent = '$' + total;
+  const rows = order.map(item => {
+    const product = productsById.get(item.id);
+    const title = product.name + (item.line ? ' · ' + item.line : '');
+    const subtotal = item.quantity * product.price;
+    const row = document.querySelector('#cart-item-template').content.cloneNode(true);
+    row.querySelector('h3').textContent = title;
+    row.querySelector('p').textContent = '$' + product.price + ' c/u · Subtotal $' + subtotal;
+    row.querySelector('output').textContent = item.quantity;
+    for (const button of row.querySelectorAll('button')) {
+      const action = button.dataset.action;
+      const label = {minus: 'Quitar una unidad de ', plus: 'Agregar una unidad de ', remove: 'Eliminar '};
+      button.setAttribute('aria-label', label[action] + title);
+      button.dataset.focusKey = JSON.stringify([item.id, item.line, action]);
+      button.disabled = action === 'plus' && item.quantity >= maxQuantity;
+      button.addEventListener('click', () => {
+        if (action === 'remove') item.quantity = 0;
+        else item.quantity += action === 'plus' ? 1 : -1;
+        if (item.quantity <= 0) order = order.filter(entry => entry !== item);
+        saveOrder('Carrito actualizado.', button.dataset.focusKey);
+      });
+    }
+    return row;
+  });
+  cartItems.replaceChildren(...rows);
+  if (focusKey) {
+    const previous = [...cartItems.querySelectorAll('button:not(:disabled)')].find(button => button.dataset.focusKey === focusKey);
+    (previous || cartItems.querySelector('button:not(:disabled)') || document.querySelector('#cart-close')).focus();
+  }
+}
+
+function updateDeliveryFields() {
+  const shipping = ['shipping', 'delivery'].includes(deliveryMethod.value);
+  const pickup = deliveryMethod.value === 'pickup';
+  shippingFields.hidden = !shipping;
+  shippingZone.disabled = !shipping;
+  shippingZone.required = shipping;
+  shippingAddress.disabled = !shipping;
+  pickupField.hidden = !pickup;
+  pickupLocation.disabled = !pickup;
+  pickupLocation.required = pickup;
+}
+
+orderForm.action = 'https://wa.me/' + business.whatsapp;
+checkout.prepend(document.querySelector('#chat-icon').content.cloneNode(true));
+deliveryMethod.addEventListener('change', updateDeliveryFields);
+updateDeliveryFields();
+for (const field of [customerName, shippingZone]) {
+  field.addEventListener('input', () => field.setCustomValidity(''));
+}
+
+orderForm.addEventListener('submit', event => {
+  const missingText = [customerName, shippingZone].find(field => !field.disabled && !field.value.trim());
+  if (missingText || !order.length) {
+    event.preventDefault();
+    if (missingText) {
+      missingText.setCustomValidity('Completa este campo.');
+      missingText.reportValidity();
+    }
+    return;
+  }
+  const lines = order.map(item => {
+    const product = productsById.get(item.id);
+    const title = product.name + (item.line ? ' · ' + item.line : '');
+    return '• ' + item.quantity + ' × ' + title + ' — $' + item.quantity * product.price;
+  });
+  const isShipping = ['shipping', 'delivery'].includes(deliveryMethod.value);
+  const delivery = isShipping ? ['Entrega: ' + (deliveryMethod.value === 'delivery' ? 'Delivery' : 'Envío'), 'Zona: ' + shippingZone.value.trim()] :
+    ['Entrega: Retiro', 'Punto de retiro: ' + pickupLocation.value];
+  if (isShipping && shippingAddress.value.trim()) delivery.push('Dirección o referencia: ' + shippingAddress.value.trim());
+  if (orderNotes.value.trim()) delivery.push('Indicaciones: ' + orderNotes.value.trim());
+  orderMessage.value = [
+    '¡Hola, ' + business.name + '! Vi la demo de su catálogo y quisiera consultar por estos productos:',
+    '',
+    ...lines,
+    '',
+    'Total estimado de productos: ' + totalOutput.textContent,
+    'Nombre: ' + customerName.value.trim(),
+    ...delivery,
+    '',
+    '¿Me confirman disponibilidad y entrega?',
+  ].join('\n');
+});
+
+setWhatsApp(contact, '¡Hola, ' + business.name + '! Vi su catálogo y me gustaría hacer una consulta.');
+cartToggle.addEventListener('click', () => cart.showModal());
+document.querySelector('#cart-close').addEventListener('click', () => cart.close());
+for (const filter of filters) {
+  filter.addEventListener('click', () => {
+    for (const item of filters) item.setAttribute('aria-pressed', String(item === filter));
+    renderProducts(filter.dataset.filter);
+  });
+}
+renderProducts('Todas');
+renderCart();
+
+</script>
+</body></html>

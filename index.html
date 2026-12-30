@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Propuesta de catálogo de OPHS Studio para Roci Store.">
+<meta property="og:title" content="Catálogo digital para Roci Store · OPHS Studio">
+<meta property="og:description" content="Prueba un catálogo con tu marca, imágenes de estudio y carrito con pedidos por WhatsApp.">
+<title>Propuesta para Roci Store · OPHS Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fbf9fe;color:#241d30;font:16px/1.55 system-ui,sans-serif}
+.wrap{width:min(930px,calc(100% - 42px));margin:auto}
+.cover{background:#0b0a0f;color:white;border-bottom:5px solid #7a49da;padding:32px 0 43px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:0 0 auto auto;width:min(44%,440px);height:100%;background:url(./images/ophs-marca.webp) right top / auto 100% no-repeat;pointer-events:none}
+.cover .wrap{position:relative;z-index:1}
+.wordmark{width:110px;height:auto;display:block}
+.type{margin:34px 0 10px;color:#b89df1;font-size:.84rem;font-weight:750;letter-spacing:.17em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1{max-width:13ch;font-size:clamp(2.9rem,8vw,5.7rem);line-height:1.01;letter-spacing:-.06em}
+.intro{color:#e1d9eb;max-width:46ch;margin:16px 0 22px}
+.action{display:inline-block;padding:10px 16px;border-radius:9px;background:#6a36c3;color:white;text-decoration:none;font-weight:700}
+.cover .action{color:#32224c;background:#e8dafc}
+.action:focus-visible{outline:3px solid #a486eb;outline-offset:4px}
+main{padding:25px 0 32px}
+.meta{display:flex;gap:14px 42px;flex-wrap:wrap;border:1px solid #e3dceb;background:white;border-radius:10px;padding:10px 15px;margin:0 0 30px}
+.meta dt{font-size:.82rem;color:#5a5164}.meta dd{margin:0;font-weight:700}
+section+section{margin-top:28px}
+h2{font-size:clamp(1.65rem,4vw,2.5rem);letter-spacing:-.045em;line-height:1.1;margin-bottom:10px}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.photos img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.plan{background:#f0e9fc;border:1px solid #e4d7f7;padding:18px 20px;border-radius:12px}
+.price{font-size:2.35rem;font-weight:800;color:#642db8;line-height:1.1;letter-spacing:-.04em}
+.price small{font-size:1rem;letter-spacing:0;font-weight:650;color:#4e435d}
+ul{margin:12px 0 0;padding-left:20px}li+li{margin-top:6px}
+footer{border-top:1px solid #e5dded;padding:12px 0 20px;font-size:.86rem;color:#5a5164}
+@media(max-width:560px){.wrap{width:calc(100% - 28px)}.cover{padding:22px 0 28px}.cover::after{width:31%;opacity:.8}.type{margin-top:25px}}
+</style></head>
+<body><header class="cover"><div class="wrap">
+  <img class="wordmark" src="./images/ophs.png" alt="OPHS" width="396" height="104">
+  <p class="type">Propuesta · OPHS Studio</p><h1>Catálogo digital para Roci Store</h1>
+  <p class="intro">Una vitrina para cabello, belleza y hogar con pedidos listos para coordinar.</p><a class="action" href="./demo.html">Ver la demo</a>
+</div></header>
+<main class="wrap">
+  <dl class="meta"><div><dt>Para</dt><dd>Roci Store · @roci_store</dd></div><div><dt>De</dt><dd>Félix Antolinez · OPHS Studio</dd></div></dl>
+  <section><h2>Así funcionaría</h2><p>Separa tus categorías y destaca las promos de TikTok. El cliente puede combinar productos, elegir envío, delivery o retiro y mandar un solo pedido.</p>
+    <div class="photos"><img src="images/roci-plancha.webp" alt="Plancha para el cabello" width="850" height="850"><img src="images/roci-rizos.webp" alt="Combo para rizos" width="850" height="850"><img src="images/roci-carrito.webp" alt="Carrito organizador" width="850" height="850"></div><a class="action" href="./demo.html">Probar el carrito</a>
+  </section>
+  <section class="plan"><h2>Plan mensual</h2><p class="price">$150 <small>USD al mes</small></p>
+    <ul><li>Montaje y alojamiento del catálogo con tu marca.</li>
+      <li>Imágenes de producto generadas a partir de la información de tu inventario.</li>
+      <li>Carrito con variantes, cantidades, datos de entrega y pedido listo para WhatsApp.</li>
+      <li>Actualizaciones de productos, precios y disponibilidad.</li></ul>
+  </section>
+</main><footer><div class="wrap">OPHS Studio · Propuesta para Roci Store</div></footer></body></html>
