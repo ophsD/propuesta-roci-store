@@ -257,8 +257,8 @@ body:has(.cart[open]) {overflow:hidden}
 
 
 :root{--cream:#f4faff;--ink:#183448;--muted:#426177;--accent:#176389;--line:#e2f2fc;--paper:#fffdfd}
-.brand-icon,.cart-count{color:var(--accent)}
-.brand-icon{display:grid;place-items:center;background:#e2f2fc;font:700 1.1rem Georgia,serif}
+.cart-count{color:var(--accent)}
+.brand-logo{width:51px;height:51px;display:block;flex:none;object-fit:contain}
 .wordmark{letter-spacing:.15em}
 .hero,.product-photo{background:#e2f2fc}
 .hero-photo{background:#bce3f8}
@@ -269,6 +269,7 @@ body:has(.cart[open]) {overflow:hidden}
 .hero h1{font-size:clamp(2.7rem,5.6vw,5.2rem)}
 .proposal-link{font-weight:650;color:var(--accent)}
 @media(max-width:680px){
+  .brand-logo{width:44px;height:44px}
   .hero h1{font-size:clamp(1.66rem,7.7vw,3.3rem)}
   .wordmark{font-size:.77rem;letter-spacing:.08em}
   .brand{gap:6px}
@@ -279,7 +280,7 @@ body:has(.cart[open]) {overflow:hidden}
 }
 .shop-roci .page {width:min(1060px,calc(100% - 42px))}
 .shop-roci .top {min-height:68px}
-.shop-roci .brand-icon {background:#1c7097;color:white;border-radius:10px;font:800 .92rem system-ui,sans-serif}
+.shop-roci .brand-logo {border-radius:8px}
 .shop-roci .wordmark {font:800 clamp(.95rem,3vw,1.4rem)/1 system-ui,sans-serif;letter-spacing:.03em}
 .shop-roci .cart-toggle {border-radius:8px}
 .roci-front {
@@ -335,7 +336,6 @@ body:has(.cart[open]) {overflow:hidden}
 @media(max-width:680px) {
   .shop-roci .page {width:calc(100% - 24px)}
   .shop-roci .top {min-height:59px}
-  .shop-roci .brand-icon {width:34px;height:34px;font-size:.78rem}
   .roci-front {min-height:167px;grid-template-columns:54% 46%}
   .roci-front .hero-copy {padding:15px 11px}
   .roci-front h1 {font-size:clamp(1.88rem,7.3vw,3.6rem)}
@@ -355,7 +355,7 @@ body:has(.cart[open]) {overflow:hidden}
 <body class="shop-roci">
 <main class="page">
   <header class="top">
-    <div class="brand"><span class="brand-icon" aria-hidden="true">RS</span><span class="wordmark">ROCI STORE</span></div>
+    <div class="brand"><img class="brand-logo" src="./images/logo.webp" alt="Roci Store" width="51" height="51"><span class="wordmark" aria-hidden="true">ROCI STORE</span></div>
     <div class="top-actions">
       <a class="contact" id="contact" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       <button class="cart-toggle" id="cart-toggle" type="button" aria-haspopup="dialog">Carrito <span class="cart-count" id="cart-count">0</span></button>
