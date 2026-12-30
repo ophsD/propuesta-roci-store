@@ -273,9 +273,86 @@ body:has(.cart[open]) {overflow:hidden}
   .wordmark{font-size:.77rem;letter-spacing:.08em}
   .brand{gap:6px}
 }
+.shop-roci {
+  --cream:#f3f8fb;--paper:#fff;--ink:#163043;--muted:#4d6475;
+  --accent:#176189;--line:#cfdfeb
+}
+.shop-roci .page {width:min(1060px,calc(100% - 42px))}
+.shop-roci .top {min-height:68px}
+.shop-roci .brand-icon {background:#1c7097;color:white;border-radius:10px;font:800 .92rem system-ui,sans-serif}
+.shop-roci .wordmark {font:800 clamp(.95rem,3vw,1.4rem)/1 system-ui,sans-serif;letter-spacing:.03em}
+.shop-roci .cart-toggle {border-radius:8px}
+.roci-front {
+  min-height:275px;grid-template-columns:1.12fr .88fr;background:#d8edf7;
+  border:1px solid #beddea;border-radius:14px
+}
+.roci-front .hero-copy {padding:29px clamp(18px,4.8vw,54px)}
+.roci-front h1,.shop-roci h2,.shop-roci h3 {font-family:system-ui,sans-serif;font-weight:800}
+.roci-front h1 {font-size:clamp(2.35rem,6.4vw,5.4rem);letter-spacing:-.068em;line-height:.93}
+.roci-front .hero-copy p {margin:12px 0 17px}
+.roci-front .primary {border-radius:8px;color:white}
+.roci-feature {margin:0;position:relative;overflow:hidden;min-height:100%}
+.roci-feature .hero-img {
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%;
+  border-radius:0;box-shadow:none
+}
+.roci-feature figcaption {
+  position:absolute;bottom:10px;left:10px;padding:6px 10px;border-radius:7px;
+  background:#fffffff0;color:#123248;font-size:.84rem;font-weight:750
+}
+.roci-feature figcaption span {
+  display:block;font-size:.63rem;color:var(--accent);letter-spacing:.075em;text-transform:uppercase
+}
+.roci-services {
+  display:grid;grid-template-columns:repeat(3,1fr);list-style:none;
+  padding:0;margin:9px 0 0;border:1px solid var(--line);border-radius:9px;background:white
+}
+.roci-services li {
+  display:flex;justify-content:center;align-items:center;text-align:center;min-height:42px;
+  padding:4px 6px;font-size:.84rem;font-weight:700;color:#395669
+}
+.roci-services li+li {border-left:1px solid var(--line)}
+.shop-roci .catalog {padding:26px 0 37px}
+.shop-roci .catalog-head {margin-bottom:10px}
+.shop-roci .catalog-head h2 {font-size:clamp(1.7rem,4.4vw,2.75rem);letter-spacing:-.05em}
+.shop-roci .filter {border-radius:7px;background:white;border-color:var(--line)}
+.shop-roci .filter[aria-pressed=true] {background:var(--accent);border-color:var(--accent)}
+.shop-roci .products {grid-template-columns:1fr;gap:9px}
+.shop-roci .product {
+  display:grid;grid-template-columns:min(25%,183px) 1fr;align-items:center;
+  gap:14px;padding:9px;border-radius:12px
+}
+.shop-roci .product-photo {border-radius:8px}
+.shop-roci .details {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,190px);
+  grid-template-rows:auto auto auto;column-gap:14px;align-items:center;padding:5px 9px 5px 0
+}
+.shop-roci .kind,.shop-roci .product h3,.shop-roci .price {grid-column:1}
+.shop-roci .product h3 {font-size:clamp(1.03rem,3.2vw,1.85rem);letter-spacing:-.035em;line-height:1.1}
+.shop-roci .order-form {grid-column:2;grid-row:1/4}
+.shop-roci .price {color:var(--accent);font-size:clamp(1rem,3.5vw,1.4rem);margin:7px 0 2px}
+.shop-roci .add-order {border-radius:7px}
+@media(max-width:680px) {
+  .shop-roci .page {width:calc(100% - 24px)}
+  .shop-roci .top {min-height:59px}
+  .shop-roci .brand-icon {width:34px;height:34px;font-size:.78rem}
+  .roci-front {min-height:167px;grid-template-columns:54% 46%}
+  .roci-front .hero-copy {padding:15px 11px}
+  .roci-front h1 {font-size:clamp(1.88rem,7.3vw,3.6rem)}
+  .roci-front .hero-copy p {margin:8px 0 11px}
+  .roci-feature figcaption {font-size:.65rem;bottom:6px;left:6px;padding:4px 5px}
+  .roci-feature figcaption span {font-size:.56rem}
+  .roci-services li {min-height:38px;font-size:.66rem;padding:3px 4px}
+  .shop-roci .product {grid-template-columns:40% 1fr;gap:10px;padding:6px;align-items:stretch}
+  .shop-roci .product-photo {align-self:center}
+  .shop-roci .details {display:flex;padding:4px 1px 4px 0;align-items:stretch}
+  .shop-roci .price {margin-bottom:6px}
+  .shop-roci .kind {margin:0 0 4px}
+  .shop-roci .photo-label {font-size:.59rem}
+}
 </style>
 </head>
-<body>
+<body class="shop-roci">
 <main class="page">
   <header class="top">
     <div class="brand"><span class="brand-icon" aria-hidden="true">RS</span><span class="wordmark">ROCI STORE</span></div>
@@ -284,20 +361,23 @@ body:has(.cart[open]) {overflow:hidden}
       <button class="cart-toggle" id="cart-toggle" type="button" aria-haspopup="dialog">Carrito <span class="cart-count" id="cart-count">0</span></button>
     </div>
   </header>
-  <section class="hero" aria-labelledby="hero-title">
+  
+  <section class="hero roci-front" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <h1 id="hero-title">Belleza y hogar<br>en un solo lugar</h1>
-      <p>Caracas · Delivery, envíos y tienda física</p>
-      <a class="primary" href="#catalogo">Ver catálogo</a>
+      <h1 id="hero-title">Belleza y hogar</h1>
+      <p>Tienda física en Caracas</p>
+      <a class="primary" href="#catalogo">Buscar productos</a>
     </div>
-    <div class="hero-art hero-photo"><div class="hero-picture">
-      <span class="hero-photo-brand">Roci Store</span>
-      <img class="hero-img" src="images/roci-plancha.webp" alt="Plancha para el cabello">
-      <span class="hero-photo-credit">Plancha para el cabello<small>TikTok · @roci_store</small></span>
-    </div></div>
+    <figure class="roci-feature">
+      <img class="hero-img" src="images/roci-carrito.webp" alt="Carrito organizador" width="850" height="850">
+      <figcaption><span>Hogar</span>Carrito organizador</figcaption>
+    </figure>
   </section>
+  <ul class="roci-services" aria-label="Formas de recibir tu pedido">
+    <li>Retiro en tienda</li><li>Delivery en Caracas</li><li>Envíos nacionales</li>
+  </ul>
   <section class="catalog" id="catalogo" aria-labelledby="catalog-title">
-    <div class="catalog-head"><h2 id="catalog-title">Catálogo</h2>
+    <div class="catalog-head"><h2 id="catalog-title">Explora el catálogo</h2>
     <div class="filters" role="group" aria-label="Categorías"><button class="filter" data-filter="Todas" aria-pressed="true">Todo</button><button class="filter" data-filter="Cabello" aria-pressed="false">Cabello</button><button class="filter" data-filter="Belleza" aria-pressed="false">Belleza</button><button class="filter" data-filter="Hogar" aria-pressed="false">Hogar</button></div></div>
     <p class="catalog-intro">Demo · Imágenes generadas y precios de muestra. Confirma modelos, precios y disponibilidad con la tienda.</p>
     <div class="products" id="products"></div>
